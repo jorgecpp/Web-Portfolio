@@ -1,102 +1,98 @@
+import { getTranslations } from "next-intl/server";
 import { LaptopMinimal, Lightbulb, RocketIcon, Users } from "lucide-react";
+import { Reveal } from "../shared/Reveal";
 
-export function AboutMe() {
-    return (
-        <section id="aboutMe" className="mt-10 scroll-mt-28">
-            <div className="max-w-7xl mx-auto">
+export async function AboutMe() {
+  const t = await getTranslations("About");
+
+  return (
+        <section id="sobre-mi" tabIndex={-1} aria-labelledby="sobre-mi-title" className="editorial-section theme-strike">
+            <div className="editorial-container">
+                <span id="aboutMe" className="anchor-alias" aria-hidden="true" />
 
                 {/* Encabezado */}
-                <div className="text-center">
-                <p className="text-amber-400 uppercase tracking-[0.3em] text-sm">
-                    // Sobre mí
+                <Reveal className="section-intro">
+                <p className="eyebrow">
+                    {t("eyebrow")}
                 </p>
 
-                <h2 className="text-5xl font-bold mt-3">
-                    Quién soy
+                <h2 id="sobre-mi-title">
+                    {t("title")}
                 </h2>
 
-                <div className="w-16 h-1 bg-amber-400 mx-auto mt-4 rounded-full" />
-                </div>
+                </Reveal>
 
                 {/* Descripción */}
-                <div className="mt-16 rounded-3xl border border-amber-400/20 bg-linear-to-r from-amber-400/5 via-transparent to-amber-400/5 p-12">
-                <p className="text-xl leading-10 text-zinc-200">
-                    Soy un desarrollador apasionado por crear soluciones tecnológicas que
-                    marquen la diferencia. Con experiencia en desarrollo full stack,
-                    me especializo en construir aplicaciones web modernas, eficientes y
-                    centradas en el usuario.
+                <Reveal className="mt-12 max-w-3xl">
+                <p className="text-xl leading-10 editorial-muted">
+                    {t("intro")}
                 </p>
 
-                <p className="text-xl leading-10 text-zinc-200 mt-8">
-                    Mi enfoque combina conocimientos técnicos sólidos con una visión
-                    creativa, permitiéndome transformar ideas complejas en productos
-                    digitales intuitivos y escalables. Disfruto aprender constantemente y
-                    enfrentar nuevos desafíos que me impulsen a crecer como profesional.
+                <p className="text-xl leading-10 editorial-muted mt-8">
+                    {t("approach")}
                 </p>
-                </div>
+                </Reveal>
 
-                {/* Cards */}
-                <div className="grid gap-6 mt-16 md:grid-cols-2 lg:grid-cols-4">
+                {/* Principios de trabajo */}
+                <Reveal className="grid gap-6 mt-16 md:grid-cols-2 lg:grid-cols-4">
 
-                <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-8 hover:border-amber-400/40 transition-all">
-                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
+                <div className="border-t editorial-border py-5">
+                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border editorial-border flex items-center justify-center editorial-accent">
                         <LaptopMinimal />
                     </div>
 
                     <h3 className="mt-6 text-2xl font-bold">
-                    Código Limpio
+                    {t("clean")}
                     </h3>
 
-                    <p className="mt-4 text-zinc-400 leading-8">
-                    Escribo código mantenible, escalable y siguiendo las mejores
-                    prácticas de la industria.
+                    <p className="mt-4 editorial-muted leading-8">
+                    {t("cleanText")}
                     </p>
                 </div>
 
-                <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-8 hover:border-amber-400/40 transition-all">
-                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
+                <div className="border-t editorial-border py-5">
+                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border editorial-border flex items-center justify-center editorial-accent">
                         <Lightbulb />
                     </div>
 
                     <h3 className="mt-6 text-2xl font-bold">
-                    Innovación
+                    {t("innovation")}
                     </h3>
 
-                    <p className="mt-4 text-zinc-400 leading-8">
-                    Siempre buscando nuevas tecnologías y métodos para resolver
-                    problemas de forma creativa.
+                    <p className="mt-4 editorial-muted leading-8">
+                    {t("innovationText")}
                     </p>
                 </div>
 
-                <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-8 hover:border-amber-400/40 transition-all">
-                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
+                <div className="border-t editorial-border py-5">
+                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border editorial-border flex items-center justify-center editorial-accent">
                         <RocketIcon />
                     </div>
 
                     <h3 className="mt-6 text-2xl font-bold">
-                    Resultados
+                    {t("results")}
                     </h3>
 
-                    <p className="mt-4 text-zinc-400 leading-8">
-                    Enfocado en entregar productos de calidad que generen impacto real.
+                    <p className="mt-4 editorial-muted leading-8">
+                    {t("resultsText")}
                     </p>
                 </div>
 
-                <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-8 hover:border-amber-400/40 transition-all">
-                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
+                <div className="border-t editorial-border py-5">
+                    <div className="w-12 h-12 rounded-xl bg-amber-400/10 border editorial-border flex items-center justify-center editorial-accent">
                         <Users />
                     </div>
 
                     <h3 className="mt-6 text-2xl font-bold">
-                    Colaboración
+                    {t("collaboration")}
                     </h3>
 
-                    <p className="mt-4 text-zinc-400 leading-8">
-                    Trabajo efectivo en equipo, comunicación clara y mentoría.
+                    <p className="mt-4 editorial-muted leading-8">
+                    {t("collaborationText")}
                     </p>
                 </div>
 
-                </div>
+                </Reveal>
 
             </div>
         </section>

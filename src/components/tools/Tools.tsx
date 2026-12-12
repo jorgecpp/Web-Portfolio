@@ -1,63 +1,67 @@
+import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { categories } from "@/src/data/categories";
-export function Tools() {
+import { Reveal } from "../shared/Reveal";
+export async function Tools() {
+  const t = await getTranslations("Tools");
 
   return (
-    <section id="tools" className="py-32 px-6 scroll-mt-28">
-      <div className="max-w-7xl mx-auto">
+    <section id="estilo-fluido" tabIndex={-1} aria-labelledby="estilo-fluido-title" className="editorial-section theme-rapid">
+      <div className="editorial-container">
+        <span id="tools" className="anchor-alias" aria-hidden="true" />
         {/* Encabezado */}
-        <div className="text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-amber-400">
-            // Herramientas que uso
-          </p>
-
-          <h2 className="mt-3 text-5xl font-bold">
-            Tecnologías & Herramientas
-          </h2>
-
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-amber-400" />
-
-          <p className="mt-8 text-lg text-zinc-400">
-            Tecnologías y herramientas que utilizo para diseñar, desarrollar
-            y desplegar aplicaciones web modernas.
-          </p>
+        <div className="section-intro illustrated-intro">
+          <Reveal>
+            <p className="eyebrow">{t("eyebrow")}</p>
+            <h2 id="estilo-fluido-title">{t("title")}</h2>
+            <p className="mt-8 max-w-2xl text-lg editorial-muted">
+              {t("intro")}
+            </p>
+          </Reveal>
+          <Reveal className="style-character" float delay={0.15}>
+            <Image
+              src="/images/urshifu-rapid-strike.webp"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 144px, 240px"
+              className="object-contain"
+            />
+          </Reveal>
         </div>
 
         {/* Categorías */}
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => (
-            <div
-              key={category.title}
-              className="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-8 backdrop-blur-sm transition-all duration-300 hover:border-amber-400/40"
+          {categories.map((category, index) => (
+            <Reveal
+              key={category.key}
+              delay={(index % 3) * 0.07}
+              className="border-t editorial-border py-5"
             >
-              <h3 className="text-2xl font-bold text-amber-400">
-                {category.title}
+              <h3 className="text-2xl font-bold editorial-accent">
+                {t(category.key)}
               </h3>
 
-              <div className="mt-6 flex flex-wrap gap-3">
-                {category.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-xl border border-zinc-700 bg-zinc-800/50 px-4 py-2 text-sm text-zinc-300"
+              <ul className="mt-6 flex flex-wrap gap-3">
+                {category.technologies.map(({ name, icon: Icon, color, labelKey }) => (
+                  <li
+                    key={name}
+                    className="tool-badge inline-flex items-center gap-2 rounded-lg border editorial-border editorial-surface px-3 py-1.5 text-sm"
                   >
-                    {tech}
-                  </span>
+                    <Icon size={16} color={color} aria-hidden="true" className="shrink-0" />
+                    {labelKey ? t(labelKey) : name}
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </Reveal>
           ))}
         </div>
 
         {/* Resumen */}
-        <div className="mt-16 rounded-3xl border border-amber-400/20 bg-amber-400/5 p-8 text-center">
-          <p className="text-zinc-300 leading-8">
-            Mi stack principal está enfocado en{" "}
-            <span className="font-semibold text-amber-400">
-              Next.js, React, TypeScript, Supabase y PostgreSQL
-            </span>
-            , permitiéndome desarrollar aplicaciones modernas, escalables y
-            listas para producción.
+        <Reveal className="mt-16 border editorial-border editorial-surface p-4 sm:p-8 text-center">
+          <p className="editorial-muted leading-8">
+            {t.rich("summary", { stack: (text) => <span className="font-semibold editorial-accent">{text}</span> })}
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
