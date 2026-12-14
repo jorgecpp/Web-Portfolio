@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { contactEmail } from "@/src/data/contact";
 import { Reveal } from "../shared/Reveal";
 import {
   Mail,
@@ -55,9 +56,7 @@ export async function ContactMe() {
                   </h4>
 
                   <p className="editorial-muted">
-                    jorge.teves.dev@gmail.com
-                  <br />
-                  <a className="underline underline-offset-4" href="mailto:jorgeluistevespro@gmail.com">jorgeluistevespro@gmail.com</a>
+                    <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>{contactEmail}</a>
                   </p>
                 </div>
               </div>
@@ -91,7 +90,7 @@ export async function ContactMe() {
                   </h4>
 
                   <p className="editorial-muted">
-                    {t("city")}
+                    {t("country")}
                   </p>
                 </div>
               </div>
